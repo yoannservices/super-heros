@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html class="sim" lang="fr" data-cat="loisirs" data-hk-skip="map compass pause" data-lod="2">
+<head>
+  <meta charset="UTF-8" />
+<meta name="version" content="1.0.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Super-héros</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/theme.css" />
+  <link rel="stylesheet" href="./assets/simulateur.css" />
+  <script src="./assets/loader.js" data-name="Super-héros" data-driving="nuithaute" data-description="Super-héros dans une grande ville de nuit : balancement, vol, course hypersonique, événements de la ville." data-controls="# Touches de base|Z Q S D : se déplacer|Souris : caméra · Clic : attaque|Échap : pause (sauvegarde)|C : vue 3e / 1re personne|M : carte|# Touches du jeu|Espace : sauter, monter · X : descendre (Spider-Man : bref = figure)|Maj : sprint, boost, hypervitesse|Clic droit : viser (toile, grappin) · Spider-Man : + Espace = se balancer là, maintenu = verrouiller, + clic = rafale|1 2 3 : pouvoirs · F : pouvoir spécial|G : armure (Iron Man) · B : véhicule (Batman)|E : monter / descendre, interagir|Tab (maintenir) : roue des héros|R : réapparaître au QG"></script>
+  <script src="./assets/driving-base.js"></script>
+  <script src="https://yoannservices.github.io/assets/site.js" data-project="loisirs/super-heros/index.html"></script>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/" } }
+  </script>
+  <script type="module">import { patch } from './assets/perf.js'; import * as T from 'three'; patch(T);</script>
+</head>
+<body class="home">
+  <canvas id="gl" tabindex="0" aria-label="Super-héros, jeu en 3D"></canvas>
+  <canvas id="hud2d" aria-hidden="true"></canvas>
+  <div id="hud" hidden>
+    <div id="h-hero"></div>
+    <div id="h-bars"></div>
+    <div id="h-powers"></div>
+    <div id="h-cross"></div>
+    <div id="h-event"></div>
+    <div id="h-toast" aria-live="polite"></div>
+    <div id="h-prompt"></div>
+    <div id="h-speed"></div>
+  </div>
+  <div id="wheel" hidden></div>
+  <canvas id="map" hidden aria-label="Carte de la ville"></canvas>
+  <button id="pause-btn" aria-label="Pause">II</button>
+  <div id="screen"></div>
+  <div id="fade"></div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
